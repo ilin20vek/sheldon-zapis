@@ -125,6 +125,9 @@ h1{font-size:44px;margin:10px 0 14px;text-wrap:balance}
 .den__data b{font:700 46px/.9 Cormorant,Georgia,serif;color:var(--zoloto);font-variant-numeric:lining-nums}
 .den__data span{font-size:13px;font-weight:600;margin-top:4px}
 .den__data i{font-style:normal;font-size:12px;color:var(--tiho)}
+.den[data-proshlo]{display:none}
+.den--glavnoe{background:linear-gradient(90deg,rgba(230,189,107,.12),transparent 70%);border-left:3px solid var(--zoloto);padding-left:10px}
+.mesyac{margin-top:26px}
 .den__metka{display:inline-block;margin-top:6px;font-size:11px;font-weight:700;color:var(--zoloto)}
 .prog{list-style:none;padding:0;display:grid;gap:8px}
 .p{display:grid;grid-template-columns:52px 1fr;gap:10px;font-size:15px;line-height:1.35}
