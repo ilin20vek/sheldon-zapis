@@ -128,6 +128,16 @@ h1{font-size:44px;margin:10px 0 14px;text-wrap:balance}
 .fakty{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
 .fakty li{font-size:13px;font-weight:600;padding:6px 11px;border-radius:999px;background:rgba(230,189,107,.12);color:var(--zoloto)}
 .razdel--uzko{max-width:1240px}
+.kak{display:grid;gap:20px;grid-template-columns:1fr}
+.kak__adres{font-size:17px;line-height:1.45;margin-bottom:14px}
+.kak__adres b{font-family:Cormorant,Georgia,serif;font-size:24px;font-weight:700}
+.kak__puti{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:10px}
+.kak__puti li{background:var(--fon2);border:1px solid var(--liniya);border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.45}
+.kak__puti a{color:var(--zoloto)}
+.kak__prim{color:var(--tiho);font-size:13px;margin:-4px 0 16px}
+.kak__shema,.kak__kartinka{border-radius:12px;overflow:hidden;border:1px solid var(--liniya)}
+.kak__shema img,.kak__kartinka img{display:block;width:100%;height:auto}
+@media(min-width:900px){.kak{grid-template-columns:1.1fr .9fr;gap:24px 32px;align-items:start}.kak__tekst{grid-column:1;grid-row:1}.kak__shema-blok{grid-column:1;grid-row:2}.kak__put{grid-column:2;grid-row:1/span 2}}
 .zhdet{padding:0;list-style:none;display:grid;gap:10px;max-width:46em}
 .zhdet li{position:relative;padding-left:26px;font-size:16px}
 .zhdet li::before{content:"";position:absolute;left:4px;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--zoloto)}
