@@ -58,25 +58,17 @@ h1{font-size:44px;margin:10px 0 14px;text-wrap:balance}
 
 /* карточки программ */
 .karty{display:grid;grid-template-columns:repeat(2,1fr);gap:24px 12px}
-.karta{display:flex;flex-direction:column}
-.karta__kadr{position:relative;display:block;border-radius:12px;overflow:hidden;background:var(--fon2)}
+.karta{display:flex;flex-direction:column;text-decoration:none;background:var(--fon2);border:1px solid var(--liniya);border-radius:14px;overflow:hidden;cursor:pointer;transition:transform .15s,border-color .15s,box-shadow .15s;-webkit-tap-highlight-color:transparent}
+.karta:hover{transform:translateY(-3px);border-color:var(--zoloto);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.karta:active{transform:scale(.98)}
+.karta:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.karta__kadr{display:block;overflow:hidden;background:var(--fon)}
 .karta__kadr img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;transition:transform .35s}
-.karta__kadr:hover img{transform:scale(1.03)}
-.karta__telo{display:flex;flex-direction:column;flex:1;padding-top:10px}
+.karta:hover .karta__kadr img{transform:scale(1.04)}
+.karta__telo{display:flex;flex-direction:column;flex:1;padding:12px 12px 14px;gap:4px}
 .vid{font-size:11px;line-height:1.3;letter-spacing:.06em;text-transform:uppercase;color:var(--zoloto);font-weight:700}
-.karta h3{font-size:22px;line-height:1.05;margin:4px 0 6px;text-wrap:balance}
-.karta h3 a{text-decoration:none}
-.karta h3 a:hover{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
-.karta__chto{font-size:14px;line-height:1.4;color:var(--tekst);margin:4px 0 6px}
-.opis{display:grid;gap:12px;max-width:40em}
-.opis p{font-size:16px;line-height:1.6}
-.zag--3{font-size:28px;margin:32px 0 14px}
-.vazhno{display:grid;gap:10px;max-width:46em;padding:16px 18px;border:1px solid var(--liniya);border-radius:12px;background:var(--fon2)}
-.vazhno div{display:grid;grid-template-columns:108px 1fr;gap:12px}
-.vazhno dt{color:var(--zoloto);font-weight:600;font-size:14px;line-height:1.5}
-.vazhno dd{margin:0;font-size:15px}
-.karta__fakty{font-size:13px;color:var(--tiho);margin-bottom:12px}
-.karta .knopka{margin-top:auto;align-self:flex-start;font-size:13px;padding:10px 14px}
+.karta__imya{display:block;font-family:Cormorant,Georgia,serif;font-size:20px;line-height:1.05;margin:2px 0 12px;text-wrap:balance;hyphens:manual;overflow-wrap:break-word}
+.karta .knopka{margin-top:auto;align-self:stretch;font-size:13px;padding:10px 12px}
 
 /* значок увеличения на картинке */
 .zoom{position:relative;display:block;cursor:zoom-in;-webkit-tap-highlight-color:transparent}
@@ -197,7 +189,8 @@ h1{font-size:44px;margin:10px 0 14px;text-wrap:balance}
   .hero__lid,.lid{font-size:18px}
   .zag{font-size:44px}
   .karty{grid-template-columns:repeat(3,1fr);gap:36px 24px}
-  .karta h3{font-size:28px}
+  .karta__imya{font-size:28px}
+  .karta__telo{padding:16px 18px 18px}
   .karta .knopka{font-size:14px;padding:11px 16px}
   .panel{grid-template-columns:repeat(2,1fr);column-gap:48px}
   .den{grid-template-columns:92px 1fr}
