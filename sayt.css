@@ -7,6 +7,33 @@
 *{box-sizing:border-box;margin:0}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:calc(var(--shapka) + 12px)}
+.ram.press{display:grid;gap:16px;padding-top:20px}
+.press__afisha .afisha img{width:100%;height:auto;border-radius:12px;border:1px solid var(--liniya);display:block}
+.press h1{font:600 28px/1.12 Cormorant,Georgia,serif;margin:6px 0 10px}
+.press__kogda{color:var(--zoloto);font-weight:600;margin:0 0 12px}
+.press .hero__lid b{color:var(--tekst)}
+.zag--3{font-size:24px;margin-top:28px}
+.sheldon-malo .zag--3{margin-top:0}
+.video{max-width:560px;aspect-ratio:16/9;border-radius:12px;overflow:hidden;border:1px solid var(--liniya);background:#000;margin-top:24px}
+.video{display:block;position:relative;cursor:pointer}
+.video img,.video iframe{width:100%;height:100%;border:0;display:block;object-fit:cover}
+.video__pusk{position:absolute;left:50%;top:50%;width:68px;height:48px;margin:-24px 0 0 -34px;border-radius:12px;background:rgba(200,0,0,.9)}
+.video__pusk::after{content:"";position:absolute;left:27px;top:14px;border-style:solid;border-width:10px 0 10px 17px;border-color:transparent transparent transparent #fff}
+.video:hover .video__pusk{background:#e00}
+.video__podpis{max-width:560px}
+.galereya--shkola{margin-top:24px}
+.press-mesto{background:var(--fon2);border:1px solid var(--zoloto);border-radius:12px;padding:16px 18px;margin-bottom:28px}
+.press-mesto__kogda{color:var(--zoloto);font-weight:700;margin:0 0 6px}
+.sheldon-malo{background:var(--fon2);border:1px solid var(--liniya);border-radius:12px;padding:18px;max-width:640px}
+.sheldon-malo p{color:var(--tiho)}
+.sheldon-malo__daty{list-style:none;padding:0;margin:12px 0 16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px 16px;font-size:15px}
+.sheldon-malo__daty li{display:flex;flex-direction:column}
+.sheldon-malo__daty span{color:var(--tiho)}
+@media (min-width:900px){
+  .ram.press{grid-template-columns:1fr 1.15fr;align-items:center;padding-top:48px;gap:40px}
+  .press__afisha{order:2}
+  .press h1{font-size:46px}
+}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{background:var(--fon);color:var(--tekst);font:400 16px/1.5 Montserrat,system-ui,sans-serif;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;overflow-x:hidden}
 body.lb-otkryt{overflow:hidden}
