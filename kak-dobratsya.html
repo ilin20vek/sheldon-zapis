@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Как добраться - Кремлёвская школа верховой езды, ВДНХ</title>
+<meta name="description" content="Как пройти к Центру национальных конных традиций на ВДНХ: пешком от метро «Ботанический сад» через КПП «1-й Лихоборский», на машине и на такси. Маршрут в Яндекс.Картах одной кнопкой.">
+<meta name="theme-color" content="#071a2e">
+<meta property="og:title" content="Как добраться - Кремлёвская школа верховой езды, ВДНХ">
+<meta property="og:description" content="Павильон 42 и Большой конный манеж (павильон 52). Маршрут в Яндекс.Картах одной кнопкой.">
+<meta property="og:image" content="og.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23071a2e'/%3E%3Ctext x='16' y='23' font-size='19' text-anchor='middle' fill='%23e6bd6b' font-family='Georgia' font-weight='700'%3EШ%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="sayt.css">
+<style>
+.kd-hero{padding:28px 0 18px}
+.kd-hero__metka{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--zoloto)}
+.kd-hero h1{font-size:clamp(38px,8vw,64px);margin:8px 0 10px}
+.kd-hero__adres{color:var(--tiho);font-size:15px}
+.kd-hero__adres b{color:var(--tekst);font-weight:600}
+
+.kuda{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:18px 0 4px}
+.kuda button{all:unset;cursor:pointer;border-radius:14px;padding:12px 14px;background:var(--fon2);box-shadow:inset 0 0 0 1px var(--liniya);transition:box-shadow .15s,background .15s}
+.kuda button b{display:block;font-size:22px;font-family:Cormorant,Georgia,serif;color:var(--zoloto);line-height:1}
+.kuda button span{display:block;font-size:13px;line-height:1.3;margin-top:4px;color:var(--tiho)}
+.kuda button[aria-pressed=true]{background:rgba(230,189,107,.1);box-shadow:inset 0 0 0 1.5px var(--zoloto)}
+.kuda button[aria-pressed=true] span{color:var(--tekst)}
+.kuda button:focus-visible{outline:2px solid var(--zoloto);outline-offset:2px}
+
+.glavnaya{display:flex;align-items:center;justify-content:center;gap:10px;margin:14px 0 0;padding:16px 18px;border-radius:14px;background:var(--zoloto);color:#071a2e;font-weight:700;font-size:16px;text-decoration:none;text-align:center;transition:transform .1s}
+.glavnaya:active{transform:scale(.98)}
+.glavnaya svg{flex:none}
+.glavnaya__pod{display:block;text-align:center;font-size:12.5px;color:var(--tiho);margin-top:7px}
+
+.sposob{display:flex;gap:6px;overflow-x:auto;margin:26px -16px 0;padding:0 16px 2px;scrollbar-width:none}
+.sposob::-webkit-scrollbar{display:none}
+.sposob button{all:unset;cursor:pointer;flex:none;padding:10px 15px;border-radius:999px;font-size:14px;font-weight:600;color:var(--tiho);box-shadow:inset 0 0 0 1px var(--liniya);white-space:nowrap}
+.sposob button[aria-selected=true]{color:#071a2e;background:var(--tekst);box-shadow:none}
+.sposob button:focus-visible{outline:2px solid var(--zoloto);outline-offset:2px}
+
+.kd-telo{display:grid;gap:18px;margin-top:16px}
+.karta-ram{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 0 0 1px var(--liniya);background:#e8e4dc}
+#karta{height:min(62vh,520px);min-height:340px}
+.karta-ram__itog{position:absolute;left:10px;top:10px;z-index:500;background:rgba(7,26,46,.9);color:var(--tekst);border-radius:12px;padding:8px 12px;font-size:13px;line-height:1.25;backdrop-filter:blur(6px)}
+.karta-ram__itog b{display:block;font-size:20px;font-family:Cormorant,Georgia,serif;color:var(--zoloto)}
+
+.kd-shagi{list-style:none;padding:0;counter-reset:s}
+.kd-shagi li{position:relative;padding:0 0 18px 50px;cursor:pointer}
+.kd-shagi li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:-2px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:15px;background:var(--fon2);color:var(--zoloto);box-shadow:inset 0 0 0 1.5px var(--zoloto)}
+.kd-shagi li::after{content:"";position:absolute;left:16.5px;top:36px;bottom:2px;width:1.5px;background:var(--liniya)}
+.kd-shagi li:last-child::after{display:none}
+.kd-shagi li.final::before{content:"★";background:var(--zoloto);color:#071a2e}
+.kd-shagi h3{font-family:Montserrat,system-ui,sans-serif;font-size:16px;font-weight:700;line-height:1.3}
+.kd-shagi p{color:var(--tiho);font-size:14.5px;margin-top:3px}
+.kd-shagi .vremya{display:inline-block;margin-top:6px;font-size:12.5px;font-weight:600;color:var(--zoloto);background:rgba(230,189,107,.1);padding:3px 9px;border-radius:999px}
+.kd-shagi li.aktiv h3{color:var(--zoloto)}
+
+.vazhno{border-radius:14px;padding:14px 16px;background:rgba(230,189,107,.08);box-shadow:inset 3px 0 0 var(--zoloto);font-size:14.5px;margin-bottom:18px}
+.vazhno b{color:var(--zoloto)}
+.kd-knopki{display:grid;gap:8px;margin-top:4px}
+.kd-knopka{display:flex;align-items:center;justify-content:center;gap:8px;padding:13px 16px;border-radius:12px;text-decoration:none;font-weight:700;font-size:14.5px;box-shadow:inset 0 0 0 1.5px var(--zoloto);color:var(--zoloto)}
+.kd-knopka:active{transform:scale(.98)}
+
+.kontakty{margin-top:34px;display:grid;gap:10px;font-size:14.5px}
+.kontakty a{color:var(--zoloto)}
+.kontakty .tiho{color:var(--tiho);font-size:13px}
+
+/* метки на карте */
+.mt{display:grid;place-items:center;border-radius:50%;font:700 13px/1 Montserrat,system-ui,sans-serif;color:#071a2e;background:#e6bd6b;box-shadow:0 0 0 3px #071a2e,0 3px 10px rgba(0,0,0,.35)}
+.mt--cel{background:#071a2e;color:#e6bd6b;box-shadow:0 0 0 3px #e6bd6b,0 4px 14px rgba(0,0,0,.45);font-size:15px}
+.mt--m{background:#d52b1e;color:#fff;font-size:14px}
+.mt--o{background:#fff;color:#071a2e;box-shadow:0 0 0 2px #071a2e;font-size:11px}
+.leaflet-tooltip.podp{background:#071a2e;color:#f4eee2;border:0;border-radius:8px;font:600 12px/1.25 Montserrat,system-ui,sans-serif;padding:5px 8px;box-shadow:0 3px 10px rgba(0,0,0,.3)}
+.leaflet-tooltip.podp::before{display:none}
+.leaflet-tooltip.podp b{color:#e6bd6b}
+.leaflet-container{font-family:Montserrat,system-ui,sans-serif}
+
+@media (min-width:900px){
+  .kd-telo{grid-template-columns:1.35fr 1fr;align-items:start}
+  .karta-ram{position:sticky;top:calc(var(--shapka) + 16px)}
+  #karta{height:calc(100vh - var(--shapka) - 40px);max-height:720px}
+  .kuda{max-width:620px}
+  .glavnaya,.glavnaya__pod{max-width:620px}
+  .glavnaya{justify-content:center}
+}
+</style>
+</head>
+<body>
+<header class="shapka">
+  <div class="ram shapka__ram">
+    <a class="shapka__znak" href="index.html">Кремлёвская школа <span>верховой езды</span></a>
+    <a class="shapka__tg" href="https://t.me/AmboClub" target="_blank" rel="noopener">Telegram</a>
+  </div>
+</header>
+
+<main class="ram">
+  <section class="kd-hero">
+    <div class="kd-hero__metka">ВДНХ · Центр национальных конных традиций</div>
+    <h1>Как добраться</h1>
+    <p class="kd-hero__adres" id="adres"></p>
+
+    <div class="kuda" role="group" aria-label="Куда вы идёте">
+      <button type="button" data-cel="p42" aria-pressed="true"><b>Павильон 42</b><span>«Шелдон», Музей лошади, конюшня</span></button>
+      <button type="button" data-cel="p52" aria-pressed="false"><b>Павильон 52</b><span>Большой конный манеж, «20 лет на коне!»</span></button>
+    </div>
+
+    <a class="glavnaya" id="glavnaya" href="#" target="_blank" rel="noopener">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2C7.6 2 4 5.5 4 9.9 4 15.5 12 22 12 22s8-6.5 8-12.1C20 5.5 16.4 2 12 2Z" fill="#071a2e"/><circle cx="12" cy="10" r="3" fill="#e6bd6b"/></svg>
+      <span id="glavnaya-tekst">Проложить маршрут в Яндекс.Картах</span>
+    </a>
+    <span class="glavnaya__pod">Откроется навигатор: маршрут от того места, где вы сейчас</span>
+  </section>
+
+  <div class="sposob" role="tablist" aria-label="Как добираетесь">
+    <button role="tab" data-sp="peshkom" aria-selected="true">Метро «Ботанический сад»</button>
+    <button role="tab" data-sp="vdnh" aria-selected="false">Метро «ВДНХ»</button>
+    <button role="tab" data-sp="mashina" aria-selected="false">На машине</button>
+    <button role="tab" data-sp="taksi" aria-selected="false">На такси</button>
+  </div>
+
+  <div class="kd-telo">
+    <div class="karta-ram">
+      <div id="karta" role="img" aria-label="Карта маршрута"></div>
+      <div class="karta-ram__itog" id="itog"></div>
+    </div>
+    <div id="opisanie"></div>
+  </div>
+
+  <section class="kontakty">
+    <p>Потерялись - напишите нам в Telegram <a href="https://t.me/AmboClub" target="_blank" rel="noopener">@AmboClub</a>
+    или позвоните в Центр: <a href="tel:+79671032410" class="nw">+7 967 103-24-10</a> <span class="tiho">(с 11:00 до 18:00)</span>.</p>
+    <p class="tiho">Адрес: Москва, проспект Мира, 119, строение 42. Кремлёвская школа верховой езды - <a href="https://kremlin-ksk.ru/" target="_blank" rel="noopener">kremlin-ksk.ru</a>.</p>
+  </section>
+</main>
+<footer class="podval"><div class="ram"><p class="podval__tiho">Карта: © OpenStreetMap. Маршрут посчитан по пешеходным дорожкам; на месте ориентируйтесь по указателям ВДНХ.</p></div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+(function(){
+/* Координаты: agentstvo/klienty/kremlevskaya-shkola/priglashenie/kak-dobratsya-fakty.md (Путилин, 18.12.2026) */
+var T = {
+  p42:   [55.838320, 37.623398],   // павильон 42, точка Яндекса с kremlin-ksk.ru
+  p42v:  [55.838171, 37.623358],   // вход (OSM)
+  p52:   [55.838556, 37.624939],   // Большой конный манеж, точка vdnh.ru
+  p43:   [55.838262, 37.624279],
+  p41:   [55.838295, 37.622460],
+  p47:   [55.837295, 37.624212],
+  kpp:   [55.840075, 37.628775],
+  bot:   [55.843892, 37.637391],   // Ботанический сад, выход 1
+  arka:  [55.826276, 37.637576],   // главный вход ВДНХ
+  vdnh:  [55.822427, 37.641473]    // метро ВДНХ, северный вестибюль
+};
+var PUT = [[55.84389,37.63739],[55.84324,37.63748],[55.84264,37.63639],[55.84262,37.63578],[55.84242,37.63415],[55.84227,37.63366],[55.84200,37.63267],[55.84161,37.63091],[55.84081,37.62971],[55.84036,37.62901],[55.84008,37.62818],[55.83981,37.62735],[55.83942,37.62652],[55.83933,37.62644],[55.83891,37.62616],[55.83862,37.62600],[55.83816,37.62540],[55.83794,37.62500],[55.83788,37.62472],[55.83788,37.62391],[55.83809,37.62335],[55.83817,37.62336]];
+var PUT52 = PUT.slice(0,16).concat([[55.83856,37.62494]]);
+
+var CELI = {
+  p42:{ime:"Павильон 42", polno:"Павильон 42 - Конный театр и Музей лошади", adres:"<b>Павильон 42</b> · Конный театр и Музей лошади · проспект Мира, 119, стр. 42"},
+  p52:{ime:"Павильон 52", polno:"Павильон 52 - Большой конный манеж", adres:"<b>Павильон 52</b> · Большой конный манеж · в 100 м от павильона 42"}
+};
+
+function ya(params){ return "https://yandex.ru/maps/?" + params; }
+function ll(p){ return p[0].toFixed(6)+","+p[1].toFixed(6); }
+
+var SP = {
+  peshkom:{
+    itog:["15-18 мин","пешком, 1,3 км"],
+    shagi:function(c){ return [
+      {t:"bot",h:"Метро «Ботанический сад», выход 1",p:"Калужско-Рижская линия, оранжевая."},
+      {t:[55.84200,37.63267],h:"Через Леоновскую рощу к КПП",p:"По дорожке через парк, всё время прямо.",v:"≈ 800 м · 11 минут"},
+      {t:"kpp",h:"КПП «1-й Лихоборский»",p:"Вход на территорию ВДНХ."},
+      c=="p42"
+        ? {t:[55.83891,37.62616],h:"По аллее к конным павильонам",p:"Справа останутся Большой конный манеж (павильон 52) и демонстрационная конюшня (43).",v:"≈ 500 м · 6 минут"}
+        : {t:[55.83891,37.62616],h:"По аллее к конным павильонам",p:"Через 400 м справа - Большой конный манеж.",v:"≈ 400 м · 5 минут"},
+      {t:c,h:CELI[c].polno,p:c=="p42"?"Вы на месте.":"Вы на месте. Павильон 42 - в 100 м дальше, за конюшней.",f:1}
+    ];},
+    put:function(c){ return c=="p42"?PUT:PUT52; },
+    knopki:function(c){ return [["Маршрут от метро в Яндекс.Картах", ya("rtext="+ll(T.bot)+"~"+ll(T.kpp)+"~"+ll(T[c])+"&rtt=pd")]]; }
+  },
+  vdnh:{
+    itog:["30-35 мин","пешком, 2,5 км"],
+    vazhno:"От метро «ВДНХ» идти через всю выставку - около получаса. Если есть выбор, быстрее доехать до «Ботанического сада» и пройти 15 минут через КПП «1-й Лихоборский».",
+    shagi:function(c){ return [
+      {t:"vdnh",h:"Метро «ВДНХ»",p:"Калужско-Рижская линия, выход к ВДНХ."},
+      {t:"arka",h:"Главный вход ВДНХ",p:"Через арку - на центральную аллею."},
+      {t:c,h:CELI[c].polno,p:"Конные павильоны - в северной части ВДНХ. Маршрут по аллеям покажет навигатор.",f:1}
+    ];},
+    put:null,
+    knopki:function(c){ return [["Маршрут от главного входа в Яндекс.Картах", ya("rtext="+ll(T.arka)+"~"+ll(T[c])+"&rtt=pd")]]; }
+  },
+  mashina:{
+    itog:["Пропуск","номер и марку - заранее"],
+    vazhno:"<b>Заранее пришлите номер и марку машины</b> - на них оформят пропуск. Без пропуска на территорию ВДНХ не пустят.",
+    shagi:function(c){ return [
+      {t:"kpp",h:"Заезд с Сельскохозяйственной улицы",p:"Через КПП «1-й Лихоборский»."},
+      {t:c,h:CELI[c].polno,p:"По ВДНХ - только по схеме движения, не быстрее 20 км/ч.",f:1}
+    ];},
+    put:null,
+    knopki:function(c){ return [["Маршрут до КПП в Яндекс.Картах", ya("rtext=~"+ll(T.kpp)+"&rtt=auto")]]; }
+  },
+  taksi:{
+    itog:["Такси","до КПП «1-й Лихоборский»"],
+    vazhno:"Скажите водителю: <b>заезд с Сельскохозяйственной улицы, через КПП «1-й Лихоборский»</b>.",
+    shagi:function(c){ return [
+      {t:"kpp",h:"КПП «1-й Лихоборский»",p:"Со стороны Сельскохозяйственной улицы."},
+      {t:c,h:CELI[c].polno,p:c=="p42"?"От КПП - 500 м по аллее.":"От КПП - 400 м по аллее.",f:1}
+    ];},
+    put:null,
+    knopki:function(c){ return [
+      ["Такси до КПП в Яндекс.Картах", ya("rtext=~"+ll(T.kpp)+"&rtt=taxi")],
+      ["Точка на Яндекс.Картах", ya("pt="+T[c][1]+","+T[c][0]+"&z=17&l=map")]
+    ];}
+  }
+};
+
+var sost = {cel:"p42", sp:"peshkom"};
+try{ var h = location.hash.replace("#",""); if(h=="p52"||h=="20let") sost.cel="p52"; }catch(e){}
+
+var karta = L.map("karta",{zoomControl:false,zoomSnap:0.25,attributionControl:true,scrollWheelZoom:false,tap:true});
+L.control.zoom({position:"bottomright"}).addTo(karta);
+L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{
+  maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+}).addTo(karta);
+var sloy = L.layerGroup().addTo(karta);
+
+function metka(p,txt,klass,size,podpis,napr){
+  var m = L.marker(p,{icon:L.divIcon({className:"",html:'<div class="mt '+(klass||"")+'" style="width:'+size+'px;height:'+size+'px">'+txt+'</div>',iconSize:[size,size],iconAnchor:[size/2,size/2]})});
+  if(podpis) m.bindTooltip(podpis,{permanent:true,direction:napr||"right",offset:(napr=="bottom"?[0,size/2+2]:napr=="left"?[-size/2-4,0]:[size/2+4,0]),className:"podp"});
+  return m.addTo(sloy);
+}
+var posl=null;
+function podognat(){ if(!posl) return; karta.invalidateSize(); karta.fitBounds(posl,{padding:[36,36],maxZoom:17.5}); }
+karta.on("resize",podognat);
+function tochka(t){ return typeof t=="string"?T[t]:t; }
+
+function risovat(){
+  sloy.clearLayers();
+  var s = SP[sost.sp], c = sost.cel, shagi = s.shagi(c), granicy = [];
+  var put = s.put && s.put(c);
+  if(put){
+    L.polyline(put,{color:"#071a2e",weight:9,opacity:.25,lineCap:"round",lineJoin:"round"}).addTo(sloy);
+    L.polyline(put,{color:"#c8102e",weight:5,opacity:.95,lineCap:"round",lineJoin:"round",dashArray:"1 10"}).addTo(sloy);
+    L.polyline(put,{color:"#c8102e",weight:4,opacity:.9,lineCap:"round",lineJoin:"round"}).addTo(sloy);
+    granicy = granicy.concat(put);
+  }
+  // ориентиры
+  var drug = c=="p42"?"p52":"p42";
+  metka(T[drug],drug=="p42"?"42":"52","mt--o",24,null);
+  shagi.forEach(function(sh,i){
+    var p = tochka(sh.t); granicy.push(p);
+    if(sh.f){ metka(p,c=="p42"?"42":"52","mt--cel",42,"<b>"+CELI[c].ime+"</b>","bottom"); }
+    else if(sh.t=="bot"||sh.t=="vdnh"){ metka(p,"М","mt--m",30,sh.t=="bot"?"Ботанический сад":"ВДНХ",sh.t=="bot"?"left":"right"); }
+    else { var pod = sh.t=="kpp"?"КПП «1-й Лихоборский»":(sh.t=="arka"?"Главный вход":null); metka(p,String(i+1),"",28,pod); }
+  });
+  if(granicy.length<2) granicy.push(T.kpp);
+  posl = L.latLngBounds(granicy); podognat();
+
+  document.getElementById("itog").innerHTML = "<b>"+s.itog[0]+"</b>"+s.itog[1];
+  var html = "";
+  if(s.vazhno) html += '<div class="vazhno">'+s.vazhno+'</div>';
+  html += '<ol class="kd-shagi">';
+  shagi.forEach(function(sh,i){
+    html += '<li data-i="'+i+'"'+(sh.f?' class="final"':'')+'><h3>'+sh.h+'</h3><p>'+sh.p+'</p>'+(sh.v?'<span class="vremya">'+sh.v+'</span>':'')+'</li>';
+  });
+  html += '</ol><div class="kd-knopki">';
+  s.knopki(c).forEach(function(k){ html += '<a class="kd-knopka" href="'+k[1]+'" target="_blank" rel="noopener">'+k[0]+' →</a>'; });
+  html += '</div>';
+  var op = document.getElementById("opisanie"); op.innerHTML = html;
+  op.querySelectorAll(".kd-shagi li").forEach(function(li){
+    li.addEventListener("click",function(){
+      op.querySelectorAll(".kd-shagi li").forEach(function(x){x.classList.remove("aktiv");});
+      li.classList.add("aktiv");
+      karta.flyTo(tochka(shagi[+li.dataset.i].t),17,{duration:.6});
+      if(window.innerWidth<900) document.querySelector(".karta-ram").scrollIntoView({behavior:"smooth",block:"center"});
+    });
+  });
+
+  document.getElementById("adres").innerHTML = CELI[c].adres;
+  var gl = document.getElementById("glavnaya");
+  gl.href = ya("rtext=~"+ll(T[c])+"&rtt="+(sost.sp=="mashina"||sost.sp=="taksi"?"auto":"pd"));
+  document.getElementById("glavnaya-tekst").textContent = "Маршрут до «"+CELI[c].ime+"» в Яндекс.Картах";
+}
+
+document.querySelectorAll(".kuda button").forEach(function(b){
+  b.addEventListener("click",function(){
+    sost.cel = b.dataset.cel;
+    document.querySelectorAll(".kuda button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false");});
+    risovat();
+  });
+  b.setAttribute("aria-pressed", b.dataset.cel==sost.cel?"true":"false");
+});
+document.querySelectorAll(".sposob button").forEach(function(b){
+  b.addEventListener("click",function(){
+    sost.sp = b.dataset.sp;
+    document.querySelectorAll(".sposob button").forEach(function(x){x.setAttribute("aria-selected",x===b?"true":"false");});
+    risovat();
+  });
+});
+risovat();
+})();
+</script>
+</body>
+</html>
