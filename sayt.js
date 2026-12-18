@@ -1,15 +1,16 @@
 (function(){
-"use strict";
-// 1. Прошедшие даты прячем (сегодняшняя остаётся)
-var d=new Date(),s=d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2);
-document.querySelectorAll("[data-do]").forEach(function(e){if(e.getAttribute("data-do")<s)e.setAttribute("data-proshlo","");});
-document.querySelectorAll("[data-proshlo]").forEach(function(e){e.hidden=true;});
 // 1б. Видео: превью, по нажатию - плеер YouTube на месте превью (без JS ссылка ведёт на YouTube)
 document.querySelectorAll(".video[data-yt]").forEach(function(v){v.addEventListener("click",function(e){
   e.preventDefault();var f=document.createElement("iframe");
   f.src="https://www.youtube-nocookie.com/embed/"+v.getAttribute("data-yt")+"?start=2&autoplay=1";
   f.title=v.getAttribute("aria-label");f.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
   f.setAttribute("allowfullscreen","");v.innerHTML="";v.appendChild(f);v.removeAttribute("href");},{once:true});});
+
+"use strict";
+// 1. Прошедшие даты прячем (сегодняшняя остаётся)
+var d=new Date(),s=d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2);
+document.querySelectorAll("[data-do]").forEach(function(e){if(e.getAttribute("data-do")<s)e.setAttribute("data-proshlo","");});
+document.querySelectorAll("[data-proshlo]").forEach(function(e){e.hidden=true;});
 
 // 2. Вкладки месяцев и фильтр программ (главная)
 var vkl=[].slice.call(document.querySelectorAll(".vkladka")),pan=[].slice.call(document.querySelectorAll(".panel")),filtr="";
