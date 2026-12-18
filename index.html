@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Выберите день визита на ВДНХ - «Шелдон спасает Новый год»</title>
+<meta name="description" content="Кремлёвская школа верховой езды приглашает блогеров на новогодний спектакль Конного театра «Шелдон спасает Новый год» на ВДНХ. В программе дня - конюшня, Музей...">
+<meta name="theme-color" content="#11052b">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Выберите день визита на ВДНХ - «Шелдон спасает Новый год»">
+<meta property="og:description" content="Кремлёвская школа верховой езды приглашает блогеров на новогодний спектакль Конного театра «Шелдон спасает Новый год» на ВДНХ. В программе дня - конюшня, Музей...">
+<meta property="og:url" content="https://bisalarus.ru/sheldon-zapis/">
+<meta property="og:image" content="https://bisalarus.ru/sheldon-zapis/i/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/montserrat-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/cormorant-700.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Шрифты лежат рядом файлами (SIL OFL, fonts/OFL-*.txt): ни Google Fonts, ни чужих запросов. */
+@font-face{font-family:"Montserrat";src:url(fonts/montserrat-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Montserrat";src:url(fonts/montserrat-600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Montserrat";src:url(fonts/montserrat-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Cormorant";src:url(fonts/cormorant-700.woff2) format("woff2");font-weight:700;font-display:swap}
+
+/* Палитра снята пипеткой с афиш школы: фон по краям афиши #11052b, золото строк и «0+» #ffd157,
+   свет циферблата #faba56, сливочные строки «Конный театр» #fbe5c0. */
+:root{
+  --fon:#11052b; --fon2:#1c0d40; --kray:rgba(255,209,87,.28);
+  --zoloto:#ffd157; --zoloto2:#e0a046; --slivki:#fbe5c0;
+  --tekst:#f3eefb; --tiho:#bdb3da;
+  --shir:720px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fon);color:var(--tekst);
+  font:400 16px/1.6 "Montserrat",Arial,sans-serif}
+img{display:block;max-width:100%;height:auto}
+.nw{white-space:nowrap}
+
+/* Верхняя строка с кнопкой к форме */
+.shapka{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:10px 16px;background:rgba(17,5,43,.92);border-bottom:1px solid var(--kray);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.shapka__mesto{font:600 14px/1.2 "Montserrat",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--slivki)}
+.shapka__mesto b{color:var(--zoloto);font-weight:600}
+.knopka{display:inline-block;padding:14px 26px;border-radius:999px;text-decoration:none;
+  font:700 16px/1.2 "Montserrat",sans-serif;letter-spacing:.02em;color:#1b0b00;
+  background:linear-gradient(180deg,#ffe08a 0%,var(--zoloto) 45%,var(--zoloto2) 100%);
+  box-shadow:0 0 0 1px rgba(255,224,138,.5),0 6px 24px rgba(250,186,86,.25)}
+.knopka:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.shapka .knopka{padding:10px 18px;font-size:14px;white-space:nowrap}
+
+/* Первый экран */
+.geroy{text-align:center;padding:28px 20px 8px}
+.nadzag{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 0 14px;
+  font:600 14px/1.35 "Montserrat",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--slivki)}
+.nadzag::before,.nadzag::after{content:"";flex:0 0 28px;height:1px;background:var(--zoloto)}
+h1{margin:0 auto;max-width:15em;font:700 34px/1.08 "Cormorant","Times New Roman",serif;letter-spacing:.005em;
+  color:var(--zoloto);
+  background:linear-gradient(180deg,#fff1c4 0%,#ffd36a 38%,#e7a23f 68%,#b9772a 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 2px 0 rgba(60,25,0,.55))}
+.afisha{margin:22px auto 0;max-width:1120px}
+.afisha img{width:100%}
+
+/* Разделы */
+.razdel{max-width:var(--shir);margin:0 auto;padding:36px 20px}
+.razdel + .razdel{border-top:1px solid var(--kray)}
+h2{margin:0 0 20px;font:700 15px/1.3 "Montserrat",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--zoloto)}
+p{margin:0 0 14px}
+.vvod p{font-size:17px}
+.vvod .knopka{margin-top:10px}
+
+.shagi{list-style:none;margin:0;padding:0;counter-reset:shag}
+.shagi li{counter-increment:shag;position:relative;padding:0 0 18px 52px;min-height:36px}
+.shagi li::before{content:counter(shag);position:absolute;left:0;top:-4px;width:36px;height:36px;border-radius:50%;
+  border:2px solid var(--zoloto);color:var(--zoloto);font:700 16px/32px "Montserrat",sans-serif;text-align:center}
+.shagi li:not(:last-child)::after{content:"";position:absolute;left:17px;top:36px;bottom:2px;width:2px;background:var(--kray)}
+
+.fakty{display:grid;gap:12px;margin:0}
+.fakt{padding:16px 18px;border:1px solid var(--kray);border-radius:14px;background:var(--fon2)}
+.fakt dt{font:600 14px/1.3 "Montserrat",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--slivki);margin:0 0 4px}
+.fakt dd{margin:0}
+
+.foto{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.foto img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px;border:1px solid var(--kray)}
+
+/* Даты и программа (расписание Игоря TG 17347) */
+.daty__vvod{color:var(--tiho);font-size:15px;margin-bottom:18px}
+.daty{display:grid;gap:12px}
+.data{padding:18px 18px 16px;border:1px solid var(--kray);border-radius:14px;background:var(--fon2)}
+.data h3{margin:0 0 10px;font:700 26px/1.1 "Cormorant","Times New Roman",serif;color:var(--zoloto)}
+.data h3 small{margin-left:8px;font:600 13px/1 "Montserrat",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--slivki)}
+.data ul{list-style:none;margin:0 0 14px;padding:0}
+.data li{padding:3px 0}
+.data li.gruppa{margin-top:8px;font-weight:600;color:var(--slivki)}
+.data li.gruppa:first-child{margin-top:0}
+.data li.vazhno{font-weight:700;color:var(--zoloto)}
+.data .bilety{color:var(--tiho);font-size:14px}
+.data__knopki{display:flex;flex-wrap:wrap;gap:8px}
+.data__knopki a{display:inline-block;padding:11px 18px;border-radius:999px;text-decoration:none;
+  font:700 15px/1.2 "Montserrat",sans-serif;color:#1b0b00;background:var(--zoloto)}
+.data__knopki a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.data__knopki.dni a{padding:10px 14px;min-width:96px;text-align:center}
+
+/* Регистрация */
+#daty{scroll-margin-top:56px}
+.zapis{max-width:var(--shir);margin:0 auto;padding:40px 20px 24px;border-top:1px solid var(--kray);scroll-margin-top:64px}
+.zapis h2{font-size:15px}
+.zapis__vvod{color:var(--tiho);margin-bottom:18px}
+.forma{width:100%;height:1100px;border:0;border-radius:14px;background:#fff;display:block}
+.forma-net{padding:28px 22px;border:1px dashed var(--zoloto);border-radius:14px;background:var(--fon2);text-align:center}
+.forma-net strong{display:block;font:700 18px/1.3 "Montserrat",sans-serif;color:var(--zoloto);margin-bottom:6px}
+.forma-net span{color:var(--tiho);font-size:15px}
+.tg-knopka{display:inline-block;margin-top:18px;padding:14px 26px;border-radius:999px;background:var(--zoloto);color:var(--fon);font:700 16px/1 "Montserrat",sans-serif;text-decoration:none}
+.tg-ili{margin-top:14px;text-align:center;color:var(--tiho);font-size:15px}
+.tg-ili a{color:var(--zoloto)}
+
+.podval{max-width:var(--shir);margin:0 auto;padding:24px 20px 40px;color:var(--tiho);font-size:14px;line-height:1.5;text-align:center}
+
+@media (min-width:768px){
+  .shapka{padding:12px 32px}
+  .geroy{padding:48px 32px 8px}
+  .nadzag{font-size:15px}
+  .nadzag::before,.nadzag::after{flex-basis:56px}
+  h1{font-size:54px;max-width:16em}
+  .afisha{margin-top:30px;padding:0 32px}
+  .afisha img{border-radius:18px}
+  .razdel{padding:48px 32px}
+  .vvod p{font-size:18px}
+  .fakty{grid-template-columns:repeat(3,1fr)}
+  .foto{grid-template-columns:repeat(4,1fr);gap:12px}
+  .zapis{padding:52px 32px 24px}
+  .forma{height:900px}
+}
+</style>
+</head>
+<body>
+
+<header class="shapka">
+  <span class="shapka__mesto">ВДНХ <b>•</b> <span class="nw">павильон 42</span></span>
+  <a class="knopka" href="#daty">Выбрать дату</a>
+</header>
+
+<main>
+  <section class="geroy">
+    <p class="nadzag">Для блогеров</p>
+    <h1>Выберите день визита на&nbsp;ВДНХ</h1>
+  </section>
+
+  <div class="afisha">
+    <picture>
+      <source media="(min-width:768px)" srcset="i/afisha-gor.webp" width="1600" height="900">
+      <img src="i/afisha-vert.webp" width="780" height="1387" alt="Афиша: новогодний конный спектакль «Шелдон спасает Новый год», ВДНХ, павильон 42, 0+" fetchpriority="high">
+    </picture>
+  </div>
+
+  <section class="razdel vvod">
+    <p>Кремлёвская школа верховой езды приглашает блогеров на&nbsp;новогодний спектакль Конного театра «Шелдон спасает Новый год» на&nbsp;ВДНХ. В&nbsp;программе дня&nbsp;- конюшня, Музей лошади, открытые тренировки и&nbsp;репетиции всадников: на&nbsp;каждую дату своя, она в&nbsp;расписании ниже.</p>
+    <p>Выберите дату и&nbsp;нажмите «Записаться»&nbsp;- откроется Telegram, там вас встретит Вика из&nbsp;школы. Билеты бесплатные, взамен просим пост о&nbsp;визите в&nbsp;ваших соцсетях в&nbsp;течение двух дней.</p>
+    <a class="knopka" href="#daty">Выбрать дату</a>
+  </section>
+
+  <section class="razdel" id="daty">
+    <h2>Даты и программа</h2>
+    <p class="daty__vvod">Спектакль&nbsp;- «Шелдон спасает Новый год», 60&nbsp;минут, после третьего звонка в&nbsp;зал не&nbsp;пускают. Нажмите «Записаться» у&nbsp;даты&nbsp;- откроется Telegram с&nbsp;готовым сообщением.</p>
+    <div class="daty">
+      <div class="data" data-do="2026-12-19">
+        <h3>19&nbsp;декабря<small>суббота</small></h3>
+        <ul>
+          <li><span class="bilety">(<span class="nw">6-10</span>&nbsp;билетов, сектор С&nbsp;и&nbsp;Б)</span></li>
+          <li>Спектакль 16:00</li>
+          <li>Конюшня 17:15</li>
+          <li>Открытая репетиция 18:00</li>
+        </ul>
+        <div class="data__knopki">
+          <a href="https://t.me/AmboClub?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%2019%20%D0%B4%D0%B5%D0%BA%D0%B0%D0%B1%D1%80%D1%8F%3A%20%D1%81%D0%BF%D0%B5%D0%BA%D1%82%D0%B0%D0%BA%D0%BB%D1%8C%2016%3A00%2C%20%D0%BA%D0%BE%D0%BD%D1%8E%D1%88%D0%BD%D1%8F%2C%20%D0%BE%D1%82%D0%BA%D1%80%D1%8B%D1%82%D0%B0%D1%8F%20%D1%80%D0%B5%D0%BF%D0%B5%D1%82%D0%B8%D1%86%D0%B8%D1%8F." target="_blank" rel="noopener">Записаться на&nbsp;19&nbsp;декабря</a>
+        </div>
+      </div>
+      <div class="data" data-do="2026-12-20">
+        <h3>20&nbsp;декабря<small>воскресенье</small></h3>
+        <ul>
+          <li>Россия Златогривая 14:00</li>
+          <li>Спектакль 16:00</li>
+          <li><span class="bilety">(<span class="nw">6-10</span>&nbsp;билетов, сектор С&nbsp;и&nbsp;Б)</span></li>
+          <li>Музей лошади после спектакля</li>
+        </ul>
+        <div class="data__knopki">
+          <a href="https://t.me/AmboClub?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%2020%20%D0%B4%D0%B5%D0%BA%D0%B0%D0%B1%D1%80%D1%8F%3A%20%C2%AB%D0%A0%D0%BE%D1%81%D1%81%D0%B8%D1%8F%20%D0%97%D0%BB%D0%B0%D1%82%D0%BE%D0%B3%D1%80%D0%B8%D0%B2%D0%B0%D1%8F%C2%BB%2014%3A00%2C%20%D1%81%D0%BF%D0%B5%D0%BA%D1%82%D0%B0%D0%BA%D0%BB%D1%8C%2016%3A00%2C%20%D0%9C%D1%83%D0%B7%D0%B5%D0%B9%20%D0%BB%D0%BE%D1%88%D0%B0%D0%B4%D0%B8." target="_blank" rel="noopener">Записаться на&nbsp;20&nbsp;декабря</a>
+        </div>
+      </div>
+      <div class="data" data-do="2026-12-24">
+        <h3>24&nbsp;декабря<small>четверг</small></h3>
+        <ul>
+          <li class="vazhno">2&nbsp;группы!</li>
+          <li class="gruppa">1&nbsp;группа: Открытая тренировка конного состава 13:<span class="nw">00-14</span>:00</li>
+          <li>Музей лошади</li>
+          <li class="gruppa">2&nbsp;группа: Конюшня 17:00</li>
+          <li>Спектакль 19:00</li>
+          <li><span class="bilety">(<span class="nw">6-10</span>&nbsp;билетов, сектор С&nbsp;и&nbsp;Б)</span></li>
+        </ul>
+        <div class="data__knopki">
+          <a href="https://t.me/AmboClub?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%2024%20%D0%B4%D0%B5%D0%BA%D0%B0%D0%B1%D1%80%D1%8F%2C%201%20%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0%3A%20%D0%BE%D1%82%D0%BA%D1%80%D1%8B%D1%82%D0%B0%D1%8F%20%D1%82%D1%80%D0%B5%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D0%BA%D0%B0%20%D0%BA%D0%BE%D0%BD%D0%BD%D0%BE%D0%B3%D0%BE%20%D1%81%D0%BE%D1%81%D1%82%D0%B0%D0%B2%D0%B0%2013%3A00-14%3A00%2C%20%D0%9C%D1%83%D0%B7%D0%B5%D0%B9%20%D0%BB%D0%BE%D1%88%D0%B0%D0%B4%D0%B8." target="_blank" rel="noopener">1&nbsp;группа, 13:00</a>
+          <a href="https://t.me/AmboClub?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%2024%20%D0%B4%D0%B5%D0%BA%D0%B0%D0%B1%D1%80%D1%8F%2C%202%20%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0%3A%20%D0%BA%D0%BE%D0%BD%D1%8E%D1%88%D0%BD%D1%8F%2017%3A00%2C%20%D1%81%D0%BF%D0%B5%D0%BA%D1%82%D0%B0%D0%BA%D0%BB%D1%8C%2019%3A00." target="_blank" rel="noopener">2&nbsp;группа, 17:00</a>
+        </div>
+      </div>
+      <div class="data" data-do="2026-12-25">
+        <h3>25&nbsp;декабря<small>пятница</small></h3>
+        <ul>
+          <li class="vazhno">2&nbsp;группы!</li>
+          <li class="gruppa">1&nbsp;группа: Открытая тренировка конного состава 13:<span class="nw">00-14</span>:00</li>
+          <li>Музей лошади</li>
+          <li class="gruppa">2&nbsp;группа: Конюшня 17:00</li>
+          <li>Спектакль 19:00</li>
+          <li><span class="bilety">(<span class="nw">6-10</span>&nbsp;билетов, сектор С&nbsp;и&nbsp;Б)</span></li>
+        </ul>
+        <div class="data__knopki">
+          <a href="https://t.me/AmboClub?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%2025%20%D0%B4%D0%B5%D0%BA%D0%B0%D0%B1%D1%80%D1%8F%2C%201%20%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0%3A%20%D0%BE%D1%82%D0%BA%D1%80%D1%8B%D1%82%D0%B0%D1%8F%20%D1%82%D1%80%D0%B5%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D0%BA%D0%B0%20%D0%BA%D0%BE%D0%BD%D0%BD%D0%BE%D0%B3%D0%BE%20%D1%81%D0%BE%D1%81%D1%82%D0%B0%D0%B2%D0%B0%2013%3A00-14%3A00%2C%20%D0%9C%D1%83%D0%B7%D0%B5%D0%B9%20%D0%BB%D0%BE%D1%88%D0%B0%D0%B4%D0%B8." target="_blank" rel="noopener">1&nbsp;группа, 13:00</a>
+          <a href="https://t.me/AmboClub?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%2025%20%D0%B4%D0%B5%D0%BA%D0%B0%D0%B1%D1%80%D1%8F%2C%202%20%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0%3A%20%D0%BA%D0%BE%D0%BD%D1%8E%D1%88%D0%BD%D1%8F%2017%3A00%2C%20%D1%81%D0%BF%D0%B5%D0%BA%D1%82%D0%B0%D0%BA%D0%BB%D1%8C%2019%3A00." target="_blank" rel="noopener">2&nbsp;группа, 17:00</a>
+        </div>
+      </div>
+      <div class="data" data-do="2026-12-26">
+        <h3>26&nbsp;декабря<small>суббота</small></h3>
+        <ul>
+          <li><span class="nw">Пресс-показ</span> программы «20&nbsp;лет на&nbsp;коне!», ВДНХ, Большой конный манеж, павильон&nbsp;52</li>
+        </ul>
+        <div class="data__knopki">
+          <a href="https://t.me/AmboClub?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BD%D0%B0%20%D0%BF%D1%80%D0%B5%D1%81%D1%81-%D0%BF%D0%BE%D0%BA%D0%B0%D0%B7%20%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D1%8B%20%C2%AB20%20%D0%BB%D0%B5%D1%82%20%D0%BD%D0%B0%20%D0%BA%D0%BE%D0%BD%D0%B5%21%C2%BB%2026%20%D0%B4%D0%B5%D0%BA%D0%B0%D0%B1%D1%80%D1%8F." target="_blank" rel="noopener">Записаться на&nbsp;26&nbsp;декабря</a>
+        </div>
+      </div>
+      <div class="data" data-do="2026-12-27">
+        <h3>27&nbsp;декабря<small>воскресенье</small></h3>
+        <ul>
+          <li>Россия Златогривая 14:00</li>
+          <li>Спектакль 16:00 <span class="bilety">(6&nbsp;билетов)</span></li>
+          <li>Музей лошади после спектакля</li>
+        </ul>
+        <div class="data__knopki">
+          <a href="https://t.me/AmboClub?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%2027%20%D0%B4%D0%B5%D0%BA%D0%B0%D0%B1%D1%80%D1%8F%3A%20%C2%AB%D0%A0%D0%BE%D1%81%D1%81%D0%B8%D1%8F%20%D0%97%D0%BB%D0%B0%D1%82%D0%BE%D0%B3%D1%80%D0%B8%D0%B2%D0%B0%D1%8F%C2%BB%2014%3A00%2C%20%D1%81%D0%BF%D0%B5%D0%BA%D1%82%D0%B0%D0%BA%D0%BB%D1%8C%2016%3A00%2C%20%D0%9C%D1%83%D0%B7%D0%B5%D0%B9%20%D0%BB%D0%BE%D1%88%D0%B0%D0%B4%D0%B8." target="_blank" rel="noopener">Записаться на&nbsp;27&nbsp;декабря</a>
+        </div>
+      </div>
+      <div class="data" data-do="2026-12-30">
+        <h3>30&nbsp;декабря<small>среда</small></h3>
+        <ul>
+          <li>Конюшня 17:30</li>
+          <li>Спектакль 19:00 <span class="bilety">(6&nbsp;билетов)</span></li>
+        </ul>
+        <div class="data__knopki">
+          <a href="https://t.me/AmboClub?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%2030%20%D0%B4%D0%B5%D0%BA%D0%B0%D0%B1%D1%80%D1%8F%3A%20%D0%BA%D0%BE%D0%BD%D1%8E%D1%88%D0%BD%D1%8F%2017%3A30%2C%20%D1%81%D0%BF%D0%B5%D0%BA%D1%82%D0%B0%D0%BA%D0%BB%D1%8C%2019%3A00." target="_blank" rel="noopener">Записаться на&nbsp;30&nbsp;декабря</a>
+        </div>
+      </div>
+      <div class="data" data-do="2027-01-10">
+        <h3>4&nbsp;января&nbsp;- 10&nbsp;января</h3>
+        <ul>
+          <li>16:00&nbsp;спектакль <span class="bilety">(10&nbsp;билетов)</span></li>
+          <li>17:30&nbsp;конюшня</li>
+          <li>18:30&nbsp;пройти в&nbsp;манеж</li>
+          <li>19:00&nbsp;выступление всадников Кремлёвской школы верховой езды <span class="bilety">(20&nbsp;билетов)</span></li>
+          <li class="vazhno">Кроме 7&nbsp;января!</li>
+          <li>Только спектакль 16:00 <span class="bilety">(10&nbsp;билетов)</span></li>
+        </ul>
+        <div class="data__knopki dni">
+          <a href="https://t.me/AmboClub?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%204%20%D1%8F%D0%BD%D0%B2%D0%B0%D1%80%D1%8F%3A%20%D1%81%D0%BF%D0%B5%D0%BA%D1%82%D0%B0%D0%BA%D0%BB%D1%8C%2016%3A00%2C%20%D0%BA%D0%BE%D0%BD%D1%8E%D1%88%D0%BD%D1%8F%2C%20%D0%B2%D1%8B%D1%81%D1%82%D1%83%D0%BF%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%B2%D1%81%D0%B0%D0%B4%D0%BD%D0%B8%D0%BA%D0%BE%D0%B2%2019%3A00." target="_blank" rel="noopener">4&nbsp;января</a>
+          <a href="https://t.me/AmboClub?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%205%20%D1%8F%D0%BD%D0%B2%D0%B0%D1%80%D1%8F%3A%20%D1%81%D0%BF%D0%B5%D0%BA%D1%82%D0%B0%D0%BA%D0%BB%D1%8C%2016%3A00%2C%20%D0%BA%D0%BE%D0%BD%D1%8E%D1%88%D0%BD%D1%8F%2C%20%D0%B2%D1%8B%D1%81%D1%82%D1%83%D0%BF%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%B2%D1%81%D0%B0%D0%B4%D0%BD%D0%B8%D0%BA%D0%BE%D0%B2%2019%3A00." target="_blank" rel="noopener">5&nbsp;января</a>
+          <a href="https://t.me/AmboClub?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%206%20%D1%8F%D0%BD%D0%B2%D0%B0%D1%80%D1%8F%3A%20%D1%81%D0%BF%D0%B5%D0%BA%D1%82%D0%B0%D0%BA%D0%BB%D1%8C%2016%3A00%2C%20%D0%BA%D0%BE%D0%BD%D1%8E%D1%88%D0%BD%D1%8F%2C%20%D0%B2%D1%8B%D1%81%D1%82%D1%83%D0%BF%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%B2%D1%81%D0%B0%D0%B4%D0%BD%D0%B8%D0%BA%D0%BE%D0%B2%2019%3A00." target="_blank" rel="noopener">6&nbsp;января</a>
+          <a href="https://t.me/AmboClub?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%207%20%D1%8F%D0%BD%D0%B2%D0%B0%D1%80%D1%8F%3A%20%D1%81%D0%BF%D0%B5%D0%BA%D1%82%D0%B0%D0%BA%D0%BB%D1%8C%2016%3A00." target="_blank" rel="noopener">7&nbsp;января</a>
+          <a href="https://t.me/AmboClub?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%208%20%D1%8F%D0%BD%D0%B2%D0%B0%D1%80%D1%8F%3A%20%D1%81%D0%BF%D0%B5%D0%BA%D1%82%D0%B0%D0%BA%D0%BB%D1%8C%2016%3A00%2C%20%D0%BA%D0%BE%D0%BD%D1%8E%D1%88%D0%BD%D1%8F%2C%20%D0%B2%D1%8B%D1%81%D1%82%D1%83%D0%BF%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%B2%D1%81%D0%B0%D0%B4%D0%BD%D0%B8%D0%BA%D0%BE%D0%B2%2019%3A00." target="_blank" rel="noopener">8&nbsp;января</a>
+          <a href="https://t.me/AmboClub?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%209%20%D1%8F%D0%BD%D0%B2%D0%B0%D1%80%D1%8F%3A%20%D1%81%D0%BF%D0%B5%D0%BA%D1%82%D0%B0%D0%BA%D0%BB%D1%8C%2016%3A00%2C%20%D0%BA%D0%BE%D0%BD%D1%8E%D1%88%D0%BD%D1%8F%2C%20%D0%B2%D1%8B%D1%81%D1%82%D1%83%D0%BF%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%B2%D1%81%D0%B0%D0%B4%D0%BD%D0%B8%D0%BA%D0%BE%D0%B2%2019%3A00." target="_blank" rel="noopener">9&nbsp;января</a>
+          <a href="https://t.me/AmboClub?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%2010%20%D1%8F%D0%BD%D0%B2%D0%B0%D1%80%D1%8F%3A%20%D1%81%D0%BF%D0%B5%D0%BA%D1%82%D0%B0%D0%BA%D0%BB%D1%8C%2016%3A00%2C%20%D0%BA%D0%BE%D0%BD%D1%8E%D1%88%D0%BD%D1%8F%2C%20%D0%B2%D1%8B%D1%81%D1%82%D1%83%D0%BF%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%B2%D1%81%D0%B0%D0%B4%D0%BD%D0%B8%D0%BA%D0%BE%D0%B2%2019%3A00." target="_blank" rel="noopener">10&nbsp;января</a>
+        </div>
+      </div>
+      <script>(function(){var t=new Date(),s=t.getFullYear()+"-"+("0"+(t.getMonth()+1)).slice(-2)+"-"+("0"+t.getDate()).slice(-2);document.querySelectorAll(".data[data-do]").forEach(function(e){if(e.getAttribute("data-do")<s)e.style.display="none";});})();</script>
+    </div>
+  </section>
+
+  <section class="razdel">
+    <h2>Как это выглядит</h2>
+    <div class="foto">
+      <img src="i/foto-1.webp" width="640" height="800" alt="Лошадь выглядывает из денника" loading="lazy">
+      <img src="i/foto-2.webp" width="640" height="800" alt="Старые подковы и стремена на каменной стене" loading="lazy">
+      <img src="i/foto-3.webp" width="640" height="800" alt="Всадница на белой лошади на манеже" loading="lazy">
+      <img src="i/foto-4.webp" width="640" height="800" alt="Акробаты на вороных лошадях на манеже" loading="lazy">
+    </div>
+  </section>
+
+  <section class="razdel">
+    <h2>Коротко</h2>
+    <dl class="fakty">
+      <div class="fakt"><dt>Место</dt><dd>ВДНХ, павильон&nbsp;№&nbsp;42, Конный театр Кремлёвской школы верховой езды</dd></div>
+      <div class="fakt"><dt>Длительность</dt><dd>Спектакль 60&nbsp;минут</dd></div>
+      <div class="fakt"><dt>Возраст</dt><dd>0+, детям интереснее от&nbsp;3&nbsp;лет</dd></div>
+    </dl>
+  </section>
+
+  <section class="razdel">
+    <h2>Про билеты</h2>
+    <p>Нажмите «Записаться» у&nbsp;выбранной даты&nbsp;- откроется Telegram с&nbsp;готовым сообщением. Вика из&nbsp;школы спросит, сколько вас будет&nbsp;- взрослых и&nbsp;детей,&nbsp;- и&nbsp;ссылки на&nbsp;ваши соцсети. Билеты выдаёт при встрече Виолетта, она встречает гостей на&nbsp;площадке.</p>
+  </section>
+
+  <section class="zapis" id="zapis">
+    <h2>Регистрация</h2>
+    <div class="forma-net">
+      <strong>Напишите нам в Telegram</strong>
+      <span>Выберите дату в расписании выше и нажмите «Записаться». Или напишите сами: какой день, сколько вас - взрослых и детей, и ссылки на ваши соцсети. Ответит Вика из школы.</span>
+      <a class="tg-knopka" href="https://t.me/AmboClub">Написать @AmboClub</a>
+    </div>
+  </section>
+</main>
+
+<footer class="podval">Организатор визитов&nbsp;- агентство <span class="nw">«Бизнес по-русски»</span></footer>
+
+</body>
+</html>
