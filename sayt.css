@@ -47,6 +47,10 @@ h1,h2,h3,.zag{font-family:Cormorant,Georgia,serif;font-weight:700;font-variant-n
 .kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--zoloto);font-weight:700}
 h1{font-size:44px;margin:10px 0 14px;text-wrap:balance}
 .hero__lid,.lid{max-width:36em;color:var(--tiho);font-size:16px}
+.citata{margin:0 0 18px;padding:2px 0 2px 16px;border-left:2px solid var(--zoloto);max-width:36em}
+.citata p{margin:0;font-style:italic;color:var(--tekst)}
+.citata .citata__podpis{margin-top:6px;font-style:normal;font-size:13px;color:var(--tiho)}
+.citata__podpis a{color:var(--tiho);text-decoration:underline;text-underline-offset:2px}
 .hero__lid b,.lid b{color:var(--tekst);font-weight:600}
 .hero__knopki{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 
