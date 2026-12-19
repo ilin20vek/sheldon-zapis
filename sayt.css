@@ -67,11 +67,24 @@ h1,h2,h3,.zag{font-family:Cormorant,Georgia,serif;font-weight:700;font-variant-n
 .znak img{display:block;width:119.9%;max-width:none;height:auto;margin:-11% 0 0 -9.88%}
 .znak--titul{width:min(200px,56vw)}
 .znak--mal{width:50px}
+/* эмблема клуба - в абзаце о клубе (2187, TG 17585): плашка цвета фона знака, рамки-квадрата не видно */
+.klub{margin-top:26px;padding:22px 20px;background:var(--bum);border:1px solid var(--rul);display:flex;flex-direction:column;align-items:center;gap:16px}
+.klub .abz{margin-top:0}
+.znak--klub{width:min(150px,42vw);flex:none}
+@media (min-width:700px){.klub{flex-direction:row;align-items:center;gap:26px;padding:24px 28px}.znak--klub{width:150px}}
 
 /* первый экран: синий фон, кремовая грамота в двойной золотой рамке */
 .titul{background:var(--sin);padding:16px 0 30px;background-image:radial-gradient(ellipse at 50% 0,rgba(255,255,255,.07),transparent 60%)}
 .titul__karta{max-width:900px;margin:0 auto;background:var(--bum);text-align:center;padding:24px 22px 30px;box-shadow:inset 0 0 0 6px var(--bum),inset 0 0 0 7px var(--zol),inset 0 0 0 10px var(--bum),inset 0 0 0 11px var(--zol),0 18px 40px rgba(0,0,0,.25)}
 .titul .kicker{margin-top:14px}
+/* первый экран: «Клуб ... приглашает», под ним организаторы (2187) */
+.titul .kicker--priglashaet{margin-top:6px;font-size:13px;letter-spacing:.12em}
+.org{list-style:none;margin:16px auto 18px;padding:0;display:flex;justify-content:center;align-items:flex-start;gap:clamp(18px,6vw,56px)}
+.org li{flex:0 1 170px;display:flex;flex-direction:column;align-items:center}
+.org__znak{display:block;height:clamp(84px,24vw,112px);width:auto}
+.org__znak--tsnkt{aspect-ratio:283/271;background:var(--sin);-webkit-mask:url(img/tsnkt-znak-obrezan.png) center/contain no-repeat;mask:url(img/tsnkt-znak-obrezan.png) center/contain no-repeat}
+.org__imya{margin-top:10px;font-size:12px;line-height:1.35;font-weight:600;color:var(--sin)}
+@media (min-width:1000px){.titul .kicker--priglashaet{font-size:15px}.org__znak{height:120px}.org__imya{font-size:13px}}
 .titul h1{font-size:34px;margin-top:8px}
 .titul__kogda{font-weight:600;font-size:15px;line-height:1.5;color:var(--sin);max-width:560px;margin:16px auto 0;padding:10px 4px;border-top:1px solid var(--zol);border-bottom:1px solid var(--zol)}
 .titul__lid{font-size:15px;max-width:640px;margin:14px auto 0}
