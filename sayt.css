@@ -82,7 +82,7 @@ h1,h2,h3,.zag{font-family:Cormorant,Georgia,serif;font-weight:700;font-variant-n
 .org{list-style:none;margin:16px auto 18px;padding:0;display:flex;justify-content:center;align-items:flex-start;gap:clamp(18px,6vw,56px)}
 .org li{flex:0 1 170px;display:flex;flex-direction:column;align-items:center}
 .org__znak{display:block;height:clamp(84px,24vw,112px);width:auto}
-.org__znak--tsnkt{aspect-ratio:283/271;background:var(--sin);-webkit-mask:url(img/tsnkt-znak-obrezan.png) center/contain no-repeat;mask:url(img/tsnkt-znak-obrezan.png) center/contain no-repeat}
+.org__znak--tsnkt{aspect-ratio:283/271;background:var(--sin);-webkit-mask:url(img/tsnkt-znak-obrezan.png?v=20261219c) center/contain no-repeat;mask:url(img/tsnkt-znak-obrezan.png?v=20261219c) center/contain no-repeat}
 .org__imya{margin-top:10px;font-size:12px;line-height:1.35;font-weight:600;color:var(--sin)}
 @media (min-width:1000px){.titul .kicker--priglashaet{font-size:15px}.org__znak{height:120px}.org__imya{font-size:13px}}
 .titul h1{font-size:34px;margin-top:8px}
@@ -148,6 +148,7 @@ h1,h2,h3,.zag{font-family:Cormorant,Georgia,serif;font-weight:700;font-variant-n
 
 /* о школе: видео и цитаты */
 .video{position:relative;display:block;max-width:760px;margin:30px auto 0;aspect-ratio:16/9;background:#0B1B40;overflow:hidden;outline:1px solid var(--zol);outline-offset:4px}
+video.video{width:100%;height:auto;object-fit:contain;background:#000}
 .video img{display:block;width:100%;height:100%;object-fit:cover}
 .video iframe{display:block;width:100%;height:100%;border:0}
 .video__pusk{position:absolute;left:50%;top:50%;width:72px;height:72px;margin:-36px 0 0 -36px;border-radius:50%;background:rgba(19,40,90,.9);box-shadow:0 0 0 2px var(--bum)}
