@@ -167,7 +167,7 @@ h1,h2,h3,.zag{font-family:Cormorant,Georgia,serif;font-weight:700;font-variant-n
 .kak__tekst b{color:var(--sin)}
 .kak__tekst a,.vazhno a,.podval a,.daty__pusto a{text-decoration:underline;text-underline-offset:3px}
 .kak__tekst a,.vazhno a,.daty__pusto a{color:var(--kras)}
-.kak__kartinki{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+.kak__kartinki{display:grid;grid-template-columns:1fr;max-width:460px;gap:12px;align-items:start}
 .kak__kartinki img{display:block;width:100%;height:auto;border:1px solid var(--rul)}
 .kak__shema .podzag--niz{text-align:left}
 @media (min-width:900px){.kak{grid-template-columns:1fr 1fr;gap:40px;align-items:start}}
