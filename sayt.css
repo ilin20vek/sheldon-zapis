@@ -82,7 +82,7 @@ h1,h2,h3,.zag{font-family:Cormorant,Georgia,serif;font-weight:700;font-variant-n
 .org{list-style:none;margin:16px auto 18px;padding:0;display:flex;justify-content:center;align-items:flex-start;gap:clamp(18px,6vw,56px)}
 .org li{flex:0 1 170px;display:flex;flex-direction:column;align-items:center}
 .org__znak{display:block;height:clamp(84px,24vw,112px);width:auto}
-.org__znak--tsnkt{aspect-ratio:283/271;background:var(--sin);-webkit-mask:url(img/tsnkt-znak-obrezan.png?v=20261219c) center/contain no-repeat;mask:url(img/tsnkt-znak-obrezan.png?v=20261219c) center/contain no-repeat}
+.org__znak--tsnkt{aspect-ratio:283/271;background:var(--sin);-webkit-mask:url(img/tsnkt-znak-obrezan.png?v=20261219d) center/contain no-repeat;mask:url(img/tsnkt-znak-obrezan.png?v=20261219d) center/contain no-repeat}
 .org__imya{margin-top:10px;font-size:12px;line-height:1.35;font-weight:600;color:var(--sin)}
 @media (min-width:1000px){.titul .kicker--priglashaet{font-size:15px}.org__znak{height:120px}.org__imya{font-size:13px}}
 .titul h1{font-size:34px;margin-top:8px}
@@ -114,6 +114,9 @@ h1,h2,h3,.zag{font-family:Cormorant,Georgia,serif;font-weight:700;font-variant-n
 
 /* расписание */
 .pult{display:flex;flex-direction:column;align-items:center;gap:14px;margin-bottom:10px}
+.pult{scroll-margin-top:90px}
+.mes-nav{display:flex;justify-content:center;padding:28px 0 6px}
+.mes-perekl{cursor:pointer;font-family:inherit}
 .vkladki{display:flex;border-bottom:1px solid var(--rul)}
 .vkladka{font-family:Cormorant,Georgia,serif;font-weight:700;font-size:23px;padding:6px 24px 8px;background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;color:var(--tiho);cursor:pointer}
 .vkladka[aria-selected=true]{color:var(--sin);border-bottom-color:var(--kras)}

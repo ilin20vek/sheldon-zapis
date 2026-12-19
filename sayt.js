@@ -33,6 +33,9 @@ function primenit(){
   });
 }
 vkl.forEach(function(b){b.addEventListener("click",function(){pokazat(b.getAttribute("data-tab"));});});
+document.querySelectorAll(".mes-perekl").forEach(function(b){var id=b.getAttribute("data-k"),t=document.querySelector('.vkladka[data-tab="'+id+'"]');
+  if(!t||t.hidden){b.parentNode.hidden=true;return;}
+  b.addEventListener("click",function(){pokazat(id);var pu=document.querySelector(".pult");if(pu)pu.scrollIntoView({behavior:"smooth",block:"start"});});});
 var pervaya=vkl.filter(function(b){return !b.hidden;})[0];if(pervaya)pokazat(pervaya.getAttribute("data-tab"));
 document.querySelectorAll(".chip").forEach(function(c){c.addEventListener("click",function(){
   filtr=c.getAttribute("data-f");
